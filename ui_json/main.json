@@ -1,0 +1,43 @@
+[
+  {
+  "type": "button",
+  "children":null,
+  "text": "Primary",
+  "class":"btn btn-primary w-auto me-1 mb-0",
+  "css": null
+},
+{
+"type": "button",
+"children":null,
+"text": "Secondary",
+"class":"btn btn-secondary w-auto me-1 mb-0",
+"css": null
+},
+{
+"type": "div",
+"children":null,
+"text": "A simple primary alert—check it out!",
+"class":"alert alert-primary text-white font-weight-bold",
+"css": null,
+"attr":{
+  "role":"alert"
+}
+},
+{
+"type": "button",
+"children":null,
+"text": "",
+"class":"btn-close",
+"css": null,
+"attr":{
+  "aria-label":"Close"
+}
+},
+
+{"type": "DIV","css":"","text":"wtreeNivel1","class":"","attr": [],"children":[{"type": "H1","css":"","text":"wtree","class":"title","attr": [],"children":[]},{"type": "UL","css":"","text":"Nivel1","class":"wtree","attr": [],"children":[{"type": "LI","css":"","text":"Nivel1","class":"","attr": [],"children":[{"type": "SPAN","css":"","text":"Nivel1","class":"","attr": [],"children":[]}]}]}]}
+,
+{"type": "IMG","css":"","text":"","class":"w3-round","attr": {"src": "img_temp/sample.jpg","alt": "Norway"},"children":[]}
+,
+{"type": "DIV","css":"","text":" Displaying Colors The w3-color classes can be used to add colors to any HTML element. ","class":"w3-container","attr": {},"children":[{"type": "H2","css":"","text":"Displaying Colors","class":"","attr": {},"children":[]},{"type": "P","css":"","text":"The w3-color classes can be used to add colors to any HTML element.","class":"","attr": {},"children":[]}]}
+
+]

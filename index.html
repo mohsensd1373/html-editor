@@ -1,0 +1,394 @@
+<!DOCTYPE html >
+<html lang="fa" dir="rtl" >
+  <head>
+    <meta charset="utf-8">
+    <title></title>
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+
+    <link rel="stylesheet" href="template/Font-Awesome-4.7.0/css/font-awesome.min.css">
+    <!-- <link id="tempstyle" rel="stylesheet" href="template/bootstrap-4.0.0/css/bootstrap.min.css"> -->
+    <link rel="stylesheet" href="css/codemirror.css">
+    <link rel="stylesheet" href="css/codemirror_theme/material-darker.css ">
+    <link rel="stylesheet" href="index.css">
+
+
+
+    <script src="jquery-3.2.1.min.js"></script>
+    <script src="js/sweetalert2.all.js"></script>
+
+<script src="js/codemirror.js"></script>
+<script src="js/mode/javascript/javascript.js"></script>
+<script src="js/mode/css/css.js"></script>
+<link href="js/jquery-ui-1.13.1/jquery-ui.css" rel="stylesheet">
+<script src="js/jquery-ui-1.13.1/jquery-ui.js"></script>
+
+<!-- <link href="js/fancytree-master/src/skin-custom-1/ui.fancytree.css" rel="stylesheet">
+<script src="js/fancytree-master/src/jquery.fancytree.js"></script>
+<script src="js/fancytree-master/src/jquery.fancytree.dnd.js"></script>
+<script src="js/fancytree-master/src/jquery.fancytree.edit.js"></script>
+<script src="js/fancytree-master/src/jquery.fancytree.filter.js"></script> -->
+
+<link href='js/jquery.json-editor-master/src/jquery.json-viewer.css' rel='stylesheet' type='text/css'/>
+<script src='js/jquery.json-editor-master/src/jquery.json-viewer.js' type='text/javascript'></script>
+<script src='js/jquery.json-editor-master/src/jquery.json-editor.js' type='text/javascript'></script>
+
+
+    <script src="index.js"></script>
+
+    <style id="editorstyle">
+
+    </style>
+    <style id="reloadeditor">
+
+    </style>
+  </head>
+  <body>
+<div class="naves">
+<ul>
+  <li title="load template" onclick="openFileDialog ('.jtemp,text/plain', load_template )"><i class="fa fa-folder-open" aria-hidden="true"></i></li>
+  <li title="save template" onclick="save_template()"><i class="fa fa-floppy-o" aria-hidden="true"></i></li>
+  <li title="reload data" onclick="load_list_ele()"><i class="fa fa-retweet" aria-hidden="true"></i></li>
+  <li title="save temp as html" onclick="savehtmlfile()"><i class="fa fa-download" aria-hidden="true"></i></li>
+  <li title="make result as zip" onclick="make_zip()"><i class="fa fa-file-archive-o" aria-hidden="true"></i></li>
+  <li title="all js and css code editor"  onclick="$('.editor_code').css('display','block');"><i class="fa fa-code" aria-hidden="true"></i></li>
+  <li title="list of active files"  onclick="show_active_form_file()"><i class="fa fa-list-alt" aria-hidden="true"></i></li>
+  <li title="convertor"  onclick="$('.convert_html_to_json').css('display','block');"><i class="fa fa-cubes" aria-hidden="true"></i></li>
+  <!-- <li onclick="delete_editform()">remove</li> -->
+  <!-- <li  onclick="move_object_to_down()">up</li>
+  <li onclick="move_object_to_up()">down</li> -->
+  <!-- <li onclick="modal_edite_item()">edit</li> -->
+  <li title="insert new html elemnt"  onclick="show_ui_list(null,'main')"><i class="fa fa-paint-brush" aria-hidden="true"></i></li>
+  <li title="image mannager"  onclick="show_select_form_file('img_temp')"><i class="fa fa-picture-o" aria-hidden="true"></i></li>
+
+  <li title="css mannager"  onclick="show_select_form_file('css_temp')">Css</li>
+  <li title="js mannager"   onclick="show_select_form_file('js_temp')">Js</li>
+    <li title="fonts mannager"   onclick="show_select_form_file('font_temp')">Font</li>
+    <li title="data code editor"   onclick="form_item_sortable()">data</li>
+    <li title="html view"   onclick="show_page('editor')">html</li>
+
+
+
+</ul>
+<div class="clseo_btn" onclick="toggle_rpanel()"><i class="fa fa-cog" aria-hidden="true"></i></div>
+<div class="itemid">
+
+</div>
+</div>
+<!-- <iframe id="editor" src="export/index.html" width="" height="">
+
+</iframe> -->
+
+<div class="page editor">
+
+  <div class="bre-template" data-name="Paragraph Lead">
+      <p class="lead" data-bre-field='{ "name" : "text", "type": "html" }'>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+  </div>
+
+</div>
+
+<div class="page json_editor">
+  <ul class="naves">
+  <li onclick="save_json_code_instead_jsvar()">save</li>
+  </ul>
+<div class="listsdiv" id="listsdiv" ></div>
+
+</div>
+
+
+<!-- <div class="clseo_btn" onclick="toggle_rpanel()"><i class="fa fa-cog" aria-hidden="true"></i></div> -->
+<div class="right_panel">
+  <ul class="buttonspanel">
+    <li onclick="panel_set_option('right')"><i class="fa fa-align-right" aria-hidden="true"></i></li>
+    <li onclick="panel_set_option('left')"><i class="fa fa-align-left" aria-hidden="true"></i></li>
+    <li onclick="showtabs('option')"><i class="fa fa-cog" aria-hidden="true"></i></li>
+    <li onclick="showtabs('css')">Css</li>
+    <li onclick="showtabs('layers')">Layer</li>
+  </ul>
+
+  <div class="tbs_layout option">
+    <h4>editor option</h4>
+    <input type="text" class="filename" placeholder="file name like index or main">
+    <input type="text" class="pagename" placeholder="page name">
+    <input type="text" class="langhtml" placeholder="lang html">
+
+    <input type="hidden" class="footerjs" />
+    <input type="hidden" class="headerjs" />
+    <input type="hidden" class="rootstyle" />
+    <input type="hidden" class="bodycss" />
+  </div>
+
+
+  <div class="tbs_layout css">
+<!--  -->
+    <datalist id="Units">
+      <option value="%">%</option>
+      <option value="auto">auto</option>
+      <option value="vmax">vmax</option>
+      <option value="vmin">vmin</option>
+      <option value="vh">vh</option>
+      <option value="vw">vw</option>
+      <option value="rem">rem</option>
+      <option value="ch">ch</option>
+      <option value="ex">ex</option>
+      <option value="em">em</option>
+      <option value="pc">pc</option>
+      <option value="pt">pt</option>
+      <option value="in">in</option>
+      <option value="mm">mm</option>
+      <option value="px">px</option>
+      <option value="cm">cm</option>
+    </datalist>
+
+<h4>width Height</h4>
+<hr>
+<input id="twidth" class="type" list="Units" name="" onfocus="this.value=''" placeholder="units">
+<input id="vwidth" class="value"  type="number"  onchange="change_rang(this)" csspro="width" placeholder="width"  >
+
+<input id="tHeight" class="type" list="Units" name="" onfocus="this.value=''" placeholder="units">
+<input id="vHeight" class="value"  type="number"  onchange="change_rang(this)" csspro="Height" placeholder="Height"  >
+<hr>
+
+
+<h4>border</h4>
+<hr>
+<input  class="type" list="Units" name="" onfocus="this.value=''" placeholder="units">
+<input  class="value"  type="number"  onchange="change_rang(this)" csspro="border-width" placeholder="border-width"  >
+
+<input  class="type" list="Units" name="" onfocus="this.value=''" placeholder="units">
+<input  class="value"  type="number"  onchange="change_rang(this)" csspro="border-top-width" placeholder="border-top-width"  >
+<input  class="type" list="Units" name="" onfocus="this.value=''" placeholder="units">
+<input  class="value"  type="number"  onchange="change_rang(this)" csspro="border-right-width" placeholder="border-right-width"  >
+<input  class="type" list="Units" name="" onfocus="this.value=''" placeholder="units">
+<input  class="value"  type="number"  onchange="change_rang(this)" csspro="border-bottom-width" placeholder="border-bottom-width"  >
+<input  class="type" list="Units" name="" onfocus="this.value=''" placeholder="units">
+<input  class="value"  type="number" onchange="change_rang(this)" csspro="border-left-width" placeholder="border-left-width"  >
+
+<label class="desl">border-style</label>
+<select class="" name="" onchange="change_select(this)" csspro="border-style">
+  <option value="none">none</option>
+<option value="hidden">hidden</option>
+<option value="dotted">dotted</option>
+<option value="dashed">dashed</option>
+<option value="solid">solid</option>
+<option value="double">double</option>
+<option value="groove">groove</option>
+<option value="ridge">ridge</option>
+<option value="inset">inset</option>
+<option value="outset">outset</option>
+<option value="initial">initial</option>
+<option value="inherit">inherit</option>
+</select>
+
+<label class="desl">border-top-style</label>
+<select class="" name="" onchange="change_select(this)" csspro="border-top-style">
+<option value="none">none</option>
+<option value="hidden">hidden</option>
+<option value="dotted">dotted</option>
+<option value="dashed">dashed</option>
+<option value="solid">solid</option>
+<option value="double">double</option>
+<option value="groove">groove</option>
+<option value="ridge">ridge</option>
+<option value="inset">inset</option>
+<option value="outset">outset</option>
+<option value="initial">initial</option>
+<option value="inherit">inherit</option>
+</select>
+<hr>
+
+
+
+
+      <label class="desl"  >align-content</label>
+      <select class="" name="" onchange="change_select(this)" csspro="align-content">
+        <option value="stretch">stretch</option>
+        <option value="center">center</option>
+        <option value="flex-start">flex-start</option>
+        <option value="flex-end">flex-end</option>
+        <option value="space-between">space-between</option>
+        <option value="space-around">space-around</option>
+        <option value="initial">initial</option>
+        <option value="inherit">inherit</option>
+      </select>
+
+
+
+      <label class="desl">border-style</label>
+      <select class="" name="" onchange="change_select(this)" csspro="border-style">
+        <option value="none">none</option>
+<option value="hidden">hidden</option>
+<option value="dotted">dotted</option>
+<option value="dashed">dashed</option>
+<option value="solid">solid</option>
+<option value="double">double</option>
+<option value="groove">groove</option>
+<option value="ridge">ridge</option>
+<option value="inset">inset</option>
+<option value="outset">outset</option>
+<option value="initial">initial</option>
+<option value="inherit">inherit</option>
+      </select>
+
+    <div class="input1" >
+        <label for="">border-width</label>
+      <input class="value"  type="number" value="0" onchange="change_number(this)" csspro="border-width"  >
+      <input class="type" list="Units" name="" onfocus="this.value=''">
+    </div>
+
+
+  </div>
+
+  <div class="tbs_layout layers">
+    <div class="layers">
+    <ul class="">
+
+    </ul>
+    </div>
+    <div class="myTree">
+
+    </div>
+  </div>
+
+
+
+
+</div>
+
+
+
+<div class="ui_layer" style="display:none;">
+
+<ul class="lists">
+
+</ul>
+<div class="listsdiv">
+
+</div>
+
+</div>
+
+
+<div class="ui_list ki_modal" style="display:none;">
+<div class="close" onclick="$('.ui_list').css('display','none');"><i class="fa fa-times-circle" aria-hidden="true"></i></div>
+<select class="ui_selector" name="" onchange="show_ui_list(this.value)">
+  <option value="basic">basic</option>
+  <option value="main">main</option>
+  <option value="w3">w3</option>
+
+</select>
+<ul>
+
+</ul>
+</div>
+
+
+<!--  FUNC: edite form  |  -->
+<div class="edit_form ki_modal" style="display:none;" ondrag="dragElement(this);" >
+  <div class="mover"><i class="fa fa-arrows" aria-hidden="true"></i></div>
+  <div class="addatt" onclick="addatt();"><i class="fa fa-plus-square" aria-hidden="true"></i></div>
+<div class="list_item">
+
+</div>
+<ul class="panel_btns_left">
+  <li type="button" name="button" onclick="save_editform()">save</li>
+  <li type="button" name="button" onclick="delete_editform()">delete</li>
+  <li type="button" name="button" onclick="closeform()">close</li>
+</ul>
+</div>
+
+<div class="select_form_file ki_modal" style="display:none;">
+  <div class="close" onclick="$('.select_form_file').css('display','none');"><i class="fa fa-times-circle" aria-hidden="true"></i></div>
+  <input type="file" class="fileselector" name="" value="">
+  <button class="insertfile" type="button" onclick="insertfile()">insert</button>
+  <div class="show_listfile">
+
+  </div>
+</div>
+
+<div class="show_active_file ki_modal" style="display:none;">
+  <div class="close" onclick="$('.show_active_file').css('display','none');"><i class="fa fa-times-circle" aria-hidden="true"></i></div>
+  <div class="show_listfile">
+
+  </div>
+</div>
+
+<div class="show_select_file ki_modal" style="display:none;">
+  <div class="close" onclick="$('.show_select_file').css('display','none');"><i class="fa fa-times-circle" aria-hidden="true"></i></div>
+  <div class="show_listfile">
+
+  </div>
+</div>
+
+<div class="convert_html_to_json ki_modal" style="display:none;">
+  <div class="close" onclick="$('.convert_html_to_json').css('display','none');"><i class="fa fa-times-circle" aria-hidden="true"></i></div>
+  <textarea class="htmlcode" ></textarea>
+  <button type="button" class="convertcode" onclick="convertcode()">convert</button>
+  <button type="button" class="convertcode" onclick="make_html()">make html</button>
+  <div class="result">
+
+  </div>
+</div>
+
+
+<div class="item_selector ki_modal" style="display:none;"  ondrag="dragElement(this);" ondragend="">
+    <div class="mover" ></div>
+  <div class="close" onclick="$('.item_selector').css('display','none');"><i class="fa fa-times-circle" aria-hidden="true"></i></div>
+<ul>
+  <li onclick="modal_edite_item()">edit</li>
+  <li onclick="modal_edite_data()">edit data</li>
+  <li onclick="copy_ele()">copy</li>
+  <li onclick="past_ele()">past</li>
+  <li onclick="addblock_clone()">clone</li>
+  <li onclick="delete_editform()">delete</li>
+  <li onclick="show_ui_list(null,'in')">insert in</li>
+  <li onclick="show_ui_list(null,'before')">insert befor</li>
+  <li onclick="show_ui_list(null,'after')">insert after</li>
+  <li onclick="move_object_to_up()">move up</li>
+  <li onclick="move_object_to_down()">move dwon</li>
+</ul>
+</div>
+
+<div class="editor_code ki_modal" style="display:none;" ondrag="dragElement(this);" ondragend="">
+  <div class="mover" ></div>
+<div class="close" onclick="$('.editor_code').css('display','none');"><i class="fa fa-times-circle" aria-hidden="true"></i></div>
+<ul>
+<li onclick="editor.getDoc().setValue($('.footerjs').val());$('.classback').val('.footerjs');editor.setOption('mode', 'javascript');">footer js</li>
+<li onclick="editor.getDoc().setValue($('.headerjs').val());$('.classback').val('.headerjs');editor.setOption('mode', 'javascript');">header js</li>
+<li onclick="editor.getDoc().setValue($('.bodycss').val());$('.classback').val('.bodycss');editor.setOption('mode', 'css');">body css</li>
+<li onclick="editor.getDoc().setValue($('.rootstyle').val());$('.classback').val('.rootstyle');editor.setOption('mode', 'css');">rootstyle</li>
+<li onclick="show_ui_list(null,'before')">insert befor</li>
+<li onclick="show_ui_list(null,'after')">insert after</li>
+<li onclick="move_object_to_up()">move up</li>
+<li onclick="$($('.classback').val()).val(editor.getValue());">save</li>
+</ul>
+<input type="hidden" class="classback" />
+  <textarea class="box_code"></textarea>
+</div>
+<script>
+  var editor = CodeMirror.fromTextArea(document.querySelector(".box_code"), {
+    lineNumbers: true,
+    theme: 'material-darker'
+  });
+</script>
+
+
+<div class="editor_json ki_modal" style="display:none;" ondrag="dragElement(this);" ondragend="">
+  <div class="mover" ></div>
+<div class="close" onclick="$('.editor_json').css('display','none');"><i class="fa fa-times-circle" aria-hidden="true"></i></div>
+<ul>
+<li onclick="save_data_json();">save</li>
+</ul>
+<input type="hidden" class="classback" />
+  <textarea id="json_code"></textarea>
+</div>
+<script>
+
+</script>
+
+
+
+  </body>
+</html>
